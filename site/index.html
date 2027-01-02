@@ -241,9 +241,11 @@ html{scroll-behavior:smooth;overflow-x:hidden}
 .phone .pair.p3 img{width:380px!important;align-self:center;margin-top:-24px}
 .phone .talk{order:9;position:relative!important;top:0!important;width:100%!important;height:auto!important;margin-top:var(--pad,80px);padding:var(--pad,80px) 24px;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start}
 .phone .talk h3{order:1}
-.phone .talk h3 svg{position:relative!important;left:0!important;top:0!important;display:block;width:248px;height:auto}
-.phone .talk h3{margin-bottom:48px!important}
-.phone .talk .eyes{left:276px!important;top:calc(var(--pad,80px) + 16px)!important;width:336px;height:148px}
+.phone .talk h3 svg{position:relative!important;left:0!important;top:0!important;display:block;width:100%;height:auto}
+.phone .talk h3{width:100%;margin-bottom:32px!important}
+.phone .talk .eyes{order:2;position:relative!important;left:0!important;top:0!important;width:100%;height:auto;margin-bottom:48px}
+/* from a wide phone up there is room for the glasses beside the words */
+@media (min-width:520px){.phone .talk h3{width:45%;margin-bottom:48px!important}.phone .talk .eyes{position:absolute!important;left:auto!important;right:24px;top:calc(var(--pad,80px) + 24px)!important;width:44%;margin:0}}
 .phone .talk a{order:3;align-self:center;position:relative!important;left:0!important;top:0!important}
 /* SiteFooterLean */
 .only-phone{display:none}
@@ -606,9 +608,9 @@ function fitPage() {
     });
     cues.set(document.querySelector('.intro p'), [document.querySelector('.intro')]);
     const play = c => { (cues.get(c) || []).forEach(e => e.classList.add('go')); cues.delete(c); };
-    // a piece starts when its middle is just below the middle of the screen (tall pieces: a quarter screen below their top)
-    const line = .6;
-    const point = b => b.top + Math.min(b.height / 2, innerHeight / 4);
+    // a piece starts when its top quarter comes up to about three quarters of the way down the screen (tall pieces: an eighth of a screen below their top)
+    const line = .74;
+    const point = b => b.top + Math.min(b.height / 4, innerHeight / 8);
     const inView = most => [...cues.keys()].forEach(c => { const b = c.getBoundingClientRect(); if (c.getClientRects().length && point(b) < innerHeight * most) play(c); });
     let waiting = false;
     const check = () => {
