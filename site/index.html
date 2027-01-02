@@ -266,12 +266,12 @@ html{scroll-behavior:smooth;overflow-x:hidden}
 .anim .a.go{animation-play-state:running}
 .anim svg .a{transform-box:fill-box;transform-origin:50% 100%}
 .w{display:inline-block}
-.hero-lips{overflow:visible}
+.hero-lips,.oops .wide,.foot .wide,.foot .sign svg,.talk h3 svg{overflow:visible}
 @keyframes a-rise{from{opacity:0;translate:0 48px}30%{opacity:1}}
 @keyframes a-word{from{opacity:0;translate:0 64px;rotate:6deg}30%{opacity:1}}
 @keyframes a-drop{from{translate:0 -180px}}
 @keyframes a-pop{from{opacity:0;scale:0;rotate:-20deg}20%{opacity:1}}
-@keyframes a-letter{from{opacity:0;translate:0 90px;rotate:-14deg}25%{opacity:1}}
+@keyframes a-letter{from{opacity:0;translate:0 50%;rotate:-14deg}25%{opacity:1}}
 @keyframes a-mouth{from{scale:.7 .02}45%{scale:1.04 .5}}
 @keyframes a-beam{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @keyframes a-side{from{opacity:0;translate:160px 0}30%{opacity:1}}
@@ -279,7 +279,7 @@ html{scroll-behavior:smooth;overflow-x:hidden}
 @keyframes a-stamp{from{opacity:0;scale:2.6}60%{opacity:1;scale:.94}75%{scale:1.03}to{scale:1}}
 @keyframes a-thud{0%,100%{translate:none}25%{translate:0 10px}60%{translate:0 -4px}}
 @keyframes a-draw{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% 0 -10% 0)}}
-@keyframes a-pin{from{opacity:0;translate:0 -140px;rotate:-16deg}25%{opacity:1}50%{translate:none;rotate:7deg}72%{rotate:-3deg}88%{rotate:1deg}}
+@keyframes a-pin{from{opacity:0;translate:0 -64px;rotate:-14deg}25%{opacity:1}50%{translate:none;rotate:7deg}72%{rotate:-3deg}88%{rotate:1deg}}
 @keyframes a-stand{from{scale:1 0}}
 @keyframes a-say{from{scale:0}}
 @keyframes a-specs{from{opacity:0;translate:60% -20%;rotate:24deg}25%{opacity:1}}
@@ -299,11 +299,11 @@ html{scroll-behavior:smooth;overflow-x:hidden}
 .anim .hero-lips{animation:s-lips linear both;animation-timeline:scroll(root);animation-range:0 100vh}
 .anim .bio>img{animation:s-near linear both;animation-timeline:view();animation-range:cover}
 .anim .intro p{view-timeline:--intro}
-.anim .intro .w{animation:s-ink linear both;animation-timeline:--intro;animation-range:cover calc(12% + var(--i)*1.1%) cover calc(20% + var(--i)*1.1%)}
+.anim .intro .w{animation:s-ink linear both;animation-timeline:--intro;animation-range:cover calc(22% + var(--i)*1%) cover calc(30% + var(--i)*1%)}
 }
 @supports not (animation-timeline:view()){.anim .intro .w{animation:a-word .6s cubic-bezier(.3,1.5,.5,1) calc(var(--i)*35ms) backwards paused}.anim .intro.go .w{animation-play-state:running}}
-@keyframes s-lips{to{transform:translateY(140px) rotate(-5deg) scale(.92)}}
-@keyframes s-near{from{transform:translateY(40px)}to{transform:translateY(-16px)}}
+@keyframes s-lips{to{transform:translateY(16%) rotate(-5deg) scale(.92)}}
+@keyframes s-near{from{transform:translateY(40px)}to{transform:none}}
 @keyframes s-ink{from{opacity:.2;translate:0 12px}}
 </style>
 <script>
@@ -585,7 +585,7 @@ function fitPage() {
     document.querySelectorAll('.intro .w').forEach((w, i) => w.style.setProperty('--i', i));
     const cast = [
       ['.bio .t1', '.bio>svg', 'a-beam', 0, 0, .9], ['.bio .t1', '.bio h2 .w', 'a-word', .25, .09], ['.bio .t2', '.bio .t2 p,.bio .t2 .btn', 'a-rise', .1, .12],
-      ['.oops h2', '.oops .wide .a', 'a-letter', 0, .12], ['.oops h2', '.oops .stamp', 'a-stamp', .95, 0, .5],
+      ['.oops .wide', '.oops .wide .a', 'a-letter', 0, .12], ['.oops .wide', '.oops .stamp', 'a-stamp', .95, 0, .5],
       ['.oops .txt', '.oops h3 .w', 'a-word', 0, .07], ['.oops .txt', '.oops .txt p,.oops .txt .btn', 'a-rise', .3, .12], ['.oops .bleu', '.oops .bleu', 'a-peek', .1, 0, .9],
       ['.figs img:first-child', '.figs img:first-child', 'a-draw', 0, 0, 1.6], ['.figs img:last-child', '.figs img:last-child', 'a-draw', .5, 0, 1.6],
       ['.lt', '.lt h2 .w', 'a-word', 0, .07],
@@ -595,7 +595,7 @@ function fitPage() {
       ...['.p2', '.p3', '.pair:not(.p2):not(.p3)'].flatMap((p, i) => [[p + ' .q', p + ' img', 'a-stand', i * .2, 0], [p + ' .q', p + ' .bub', 'a-say', .4 + i * .2, 0, .5], [p + ' .q', p + ' .q>div', 'a-rise', .6 + i * .2, 0, .5]]),
       ['.talk h3 svg', '.talk h3 .a', 'a-letter', 0, .07], ['.talk h3 svg', '.talk .eyes', 'a-specs', .45, 0, .9], ['.talk h3 svg', '.talk .btn', 'a-rise', .8, 0],
       ['.foot h2', '.foot h2 .w', 'a-word', 0, .06], ['.foot .links', '.foot .links a,.foot .links p', 'a-rise', 0, .04],
-      ['.foot .cue', '.foot .wide .a,.foot .sign svg', 'a-letter', 0, .08], ['.foot .cue', '.foot .lean', 'a-lean', .8, 0, .9],
+      ['.foot .cue', '.foot .wide .a', 'a-letter', 0, .08], ['.foot .cue', '.foot .sign svg', 'a-letter', 0, .15], ['.foot .cue', '.foot .lean', 'a-lean', .8, 0, .9],
     ];
     const cues = new Map();
     cast.forEach(([cue, who, name, wait, gap, time]) => {
@@ -605,12 +605,23 @@ function fitPage() {
       cues.set(c, (cues.get(c) || []).concat(found));
     });
     cues.set(document.querySelector('.intro p'), [document.querySelector('.intro')]);
-    const watch = new IntersectionObserver(all => all.forEach(s => {
-      if (!s.isIntersecting && s.boundingClientRect.bottom > 0) return; // also plays what was jumped over
-      watch.unobserve(s.target);
-      cues.get(s.target).forEach(e => e.classList.add('go'));
-    }), { rootMargin: '0px 0px -12% 0px' });
-    cues.forEach((who, c) => watch.observe(c));
+    const play = c => { (cues.get(c) || []).forEach(e => e.classList.add('go')); cues.delete(c); };
+    // a piece starts when its middle is just below the middle of the screen (tall pieces: a quarter screen below their top)
+    const line = .6;
+    const point = b => b.top + Math.min(b.height / 2, innerHeight / 4);
+    const inView = most => [...cues.keys()].forEach(c => { const b = c.getBoundingClientRect(); if (c.getClientRects().length && point(b) < innerHeight * most) play(c); });
+    let waiting = false;
+    const check = () => {
+      waiting = false;
+      // at the very end of the page nothing can come higher, so everything left starts
+      inView(innerHeight + scrollY > document.documentElement.scrollHeight - 48 ? 9 : line);
+      if (!cues.size) removeEventListener('scroll', soon);
+    };
+    const soon = () => { if (!waiting) { waiting = true; requestAnimationFrame(check); } };
+    addEventListener('scroll', soon, { passive: true });
+    check();
+    // after a jump from the menu, what is on screen plays even if it sits low
+    document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) setTimeout(() => inView(.95), 1000); });
   }
 
   // links that have no address yet (marked data-todo) stay put
