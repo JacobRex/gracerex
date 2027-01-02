@@ -606,9 +606,9 @@ function fitPage() {
     });
     cues.set(document.querySelector('.intro p'), [document.querySelector('.intro')]);
     const play = c => { (cues.get(c) || []).forEach(e => e.classList.add('go')); cues.delete(c); };
-    // a piece starts when its middle is just below the middle of the screen (tall pieces: a quarter screen below their top)
-    const line = .6;
-    const point = b => b.top + Math.min(b.height / 2, innerHeight / 4);
+    // a piece starts when its top quarter comes up to about three quarters of the way down the screen (tall pieces: an eighth of a screen below their top)
+    const line = .74;
+    const point = b => b.top + Math.min(b.height / 4, innerHeight / 8);
     const inView = most => [...cues.keys()].forEach(c => { const b = c.getBoundingClientRect(); if (c.getClientRects().length && point(b) < innerHeight * most) play(c); });
     let waiting = false;
     const check = () => {
